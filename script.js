@@ -178,7 +178,7 @@ function initModal() {
         }
         <details class="pd-acc">
           <summary>Envíos y devoluciones</summary>
-          <p>Envío en 2/3 días laborables. Gratis a partir de 70&nbsp;€ (3,50&nbsp;€ en el resto). Cambios y devoluciones durante 14 días. <a href="legal.html#condiciones">Ver condiciones</a>.</p>
+          <p>Envío en 2/3 días laborables. Gratis a partir de 70&nbsp;€ (4,50&nbsp;€ en el resto). Cambios y devoluciones durante 14 días laborables. <a href="politica-envio.html">Envíos</a> · <a href="politica-devoluciones.html">Devoluciones</a>.</p>
         </details>
       </div>`;
     dialog.querySelectorAll("img[data-file]").forEach(attachFallback);
