@@ -218,6 +218,97 @@ function initForms() {
   });
 }
 
+/* ---------- Enviar vídeo (Cloudinary + WeTransfer) ---------- */
+const CLOUDINARY = { cloudName: "ksenrger", uploadPreset: "wist_videos_nfc" };
+
+function initVideoForm() {
+  const form = document.getElementById("video-form");
+  if (!form) return;
+  const urlField = document.getElementById("video-url");
+  const status = document.getElementById("upload-status");
+  const wt = document.getElementById("wt-link");
+  let mode = "upload";
+
+  // Código de pedido desde la URL (?pedido=...)
+  const params = new URLSearchParams(location.search);
+  const pedido = params.get("pedido") || params.get("session_id");
+  if (pedido) form.querySelector("#v-pedido").value = pedido;
+
+  // Pestañas
+  form.querySelectorAll("[data-tab]").forEach((tab) =>
+    tab.addEventListener("click", () => {
+      mode = tab.dataset.tab;
+      form.querySelectorAll("[data-tab]").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+      form.querySelectorAll("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== mode));
+    })
+  );
+
+  // Subida directa con el widget de Cloudinary
+  const btn = document.getElementById("upload-btn");
+  const configured = !CLOUDINARY.cloudName.startsWith("TU_");
+  if (!configured) {
+    // Sin configurar: se usa solo WeTransfer
+    form.querySelector('[data-tab="wetransfer"]').click();
+    form.querySelector('[data-tab="upload"]').hidden = true;
+  }
+  let widget = null;
+  btn.addEventListener("click", () => {
+    if (!window.cloudinary) {
+      status.textContent = "Cargando el subidor… vuelve a pulsar en un segundo.";
+      return;
+    }
+    if (!widget) {
+      widget = window.cloudinary.createUploadWidget(
+        {
+          cloudName: CLOUDINARY.cloudName,
+          uploadPreset: CLOUDINARY.uploadPreset,
+          sources: ["local", "camera"],
+          resourceType: "video",
+          multiple: false,
+          maxFileSize: 100000000,
+          folder: "pedidos-nfc",
+          language: "es",
+          text: { es: { or: "o", menu: { files: "Mis archivos", camera: "Cámara" }, local: { browse: "Elegir vídeo", dd_title_single: "Arrastra tu vídeo aquí" } } },
+        },
+        (err, res) => {
+          if (err) { status.textContent = "No se pudo subir. Prueba con WeTransfer."; return; }
+          if (res.event === "success") {
+            urlField.value = res.info.secure_url;
+            status.textContent = "✓ Vídeo subido: " + res.info.original_filename + "." + res.info.format;
+            status.className = "upload-status is-ok";
+            btn.textContent = "Cambiar vídeo";
+          }
+        }
+      );
+    }
+    widget.open();
+  });
+  if (configured) {
+    const s = document.createElement("script");
+    s.src = "https://upload-widget.cloudinary.com/latest/global/all.js";
+    s.async = true;
+    document.head.appendChild(s);
+  }
+
+  // Validación antes de enviar
+  form.addEventListener("submit", (e) => {
+    const st = form.querySelector(".form-status");
+    if (mode === "wetransfer") urlField.value = wt.value.trim();
+    let msg = "";
+    if (!form.querySelector("#v-pedido").value.trim()) msg = "Indica tu número de pedido.";
+    else if (!form.querySelector("#v-email").checkValidity()) msg = "Indica un email válido.";
+    else if (!urlField.value) msg = mode === "upload" ? "Sube tu vídeo antes de enviar." : "Pega el enlace de WeTransfer.";
+    else if (!form.querySelector('input[name="prenda"]:checked')) msg = "Marca al menos una prenda.";
+    else if (!form.querySelector('input[type=checkbox][required]').checked) msg = "Acepta la política de privacidad.";
+    if (msg) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      st.textContent = msg;
+      st.className = "form-status is-error";
+    }
+  }, true);
+}
+
 /* ---------- Año del footer ---------- */
 function initYear() {
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -228,6 +319,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderGrids();
   initFilters();
   initModal();
+  initVideoForm();
   initForms();
   initYear();
   document.querySelectorAll("img[data-file]").forEach(attachFallback);
