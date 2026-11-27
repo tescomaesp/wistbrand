@@ -70,8 +70,8 @@ h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; margin: 0 0 .5em;
   gap: 1rem;
 }
 .logo { justify-self: center; text-decoration: none; display: flex; flex-direction: column; align-items: center; line-height: .82; }
-.logo b { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 1.85rem; letter-spacing: -.02em; }
-.logo small { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: .72rem; letter-spacing: .02em; }
+.logo img { height: 50px; width: auto; }
+@media (max-width: 960px) { .logo img { height: 40px; } }
 .nav-list { list-style: none; display: flex; gap: 2.2rem; margin: 0; padding: 0; }
 .nav-list a {
   text-decoration: none;
@@ -326,4 +326,22 @@ dialog#product-dialog::backdrop { background: rgba(0,0,0,.55); }
   .form { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .newsletter-row { flex-direction: column; }
+}
+
+/* ---------- Nuestra historia ---------- */
+.story-head { padding: clamp(3rem, 7vw, 5rem) 1.25rem; }
+.chapter { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; border-top: 1px solid #cfc9c8; }
+.chapter-media { position: relative; background: #1d2b2a; min-height: 320px; }
+.chapter-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.chapter-text { display: flex; align-items: center; justify-content: center; padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 5vw, 5rem); }
+.chapter-text.tone-light { background: #f0f0f0; }
+.chapter-text.tone-stone { background: var(--bg); }
+.chapter-inner { max-width: 600px; }
+.chapter-inner h2 { font-family: var(--f-body); font-weight: 300; font-size: clamp(2rem, 3.6vw, 2.8rem); text-transform: uppercase; text-align: center; margin-bottom: 1.6rem; }
+.ch-sub { display: block; font-weight: 500; margin-bottom: .4rem; }
+.chapter-inner p { margin: 0 0 1.3rem; line-height: 1.95; color: #2b2828; }
+.chapter-rev .chapter-media { order: 2; }
+@media (max-width: 860px) {
+  .chapter { grid-template-columns: 1fr; }
+  .chapter-media, .chapter-rev .chapter-media { order: 0; min-height: 280px; aspect-ratio: 16/10; }
 }
