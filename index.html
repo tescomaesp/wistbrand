@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:wght@900&family=Poppins:ital,wght@0,500;0,600;0,800;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -32,11 +32,14 @@
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-media"><img class="" src="img/c025a0_13fa04ff976b4f11a7cf8be7fb6e1635~mv2.jpg" data-file="c025a0_13fa04ff976b4f11a7cf8be7fb6e1635~mv2.jpg" alt="Chica con la sudadera Thrill Seeker de Wist Brand" fetchpriority="high"></div>
+  <picture class="hero-media">
+    <source media="(max-width: 700px)" srcset="img/hero-movil.jpg" width="750" height="938">
+    <img src="img/hero-desktop.jpg" width="1920" height="660" alt="Clientes con prendas Wist Brand y un móvil leyendo la etiqueta NFC de la manga" fetchpriority="high">
+  </picture>
   <div class="hero-content">
-    <h1 id="hero-title">Wist Brand</h1>
+    <h1 id="hero-title" class="visually-hidden">Wist Brand · Ropa con memoria NFC</h1>
     <p class="hero-tagline">– Different way of sharing your memories –</p>
-    <a class="btn btn-light" href="catalogo.html">Personaliza</a>
+    <a class="btn btn-light" href="enviar-video.html">Personaliza</a>
   </div>
 </section>
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>NEW DROP •</span><span>NFC CONCEPT •</span><span>NEW DROP •</span><span>NFC CONCEPT •</span><span>NEW DROP •</span><span>NFC CONCEPT •</span><span>NEW DROP •</span><span>NFC CONCEPT •</span><span>NEW DROP •</span><span>NFC CONCEPT •</span><span>NEW DROP •</span><span>NFC CONCEPT •</span></div></div>
@@ -159,7 +162,7 @@
   </div>
 </footer>
 <dialog id="product-dialog" aria-labelledby="pd-title"><div class="pd"></div></dialog>
-<script src="products.js?v=4"></script>
-<script src="script.js?v=4"></script>
+<script src="products.js?v=5"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
